@@ -17,27 +17,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
+  # Tudo na mesma máquina: um trabalho separado só para publicar esperava o
+  # GitHub ligar outra.
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # A 22 já vem na máquina do GitHub; a 20 era baixada a cada deploy.
+          node-version: 22
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          # Um nome por tentativa: ao repetir um deploy que falhou, dois pacotes
+          # com o mesmo nome seriam recusados.
+          name: github-pages-${{ github.run_attempt }}
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+          # O padrão espera 5 s para perguntar se o site já entrou no ar. De 1 em
+          # 1 s, 15 erros de consulta equivalem aos 10 do padrão: cerca de 1 min.
+          reporting_interval: 1000
+          error_count: 15
