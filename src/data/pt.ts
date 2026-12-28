@@ -256,7 +256,7 @@ export const PT: Conteudo = {
         natureza: "Projeto corporativo",
         org: "ASAP Facilities",
         resumo:
-          "Coleta automática do clima das capitais brasileiras por API, com o JSON bruto salvo no Azure Blob Storage, para ajudar no planejamento das operações de solo.",
+          "Coleta de hora em hora do clima das capitais brasileiras por API, com o JSON bruto salvo no Azure Blob Storage, para ajudar no planejamento das operações de solo.",
         destaques: [
           "Coleta agendada e sob demanda com Azure Functions, e primeiras DAGs no Airflow.",
           "Extração de API externa respeitando o rate limit, com logging e tratamento de erro por cidade.",

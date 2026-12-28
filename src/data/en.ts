@@ -257,7 +257,7 @@ export const EN: Conteudo = {
         natureza: "Corporate project",
         org: "ASAP Facilities",
         resumo:
-          "Automated weather collection for Brazil's state capitals through an API, with the raw JSON stored in Azure Blob Storage, to help plan ground operations.",
+          "Hourly weather collection for Brazil's state capitals through an API, with the raw JSON stored in Azure Blob Storage, to help plan ground operations.",
         destaques: [
           "Scheduled and on-demand collection with Azure Functions, plus first DAGs in Airflow.",
           "External API extraction that respects the rate limit, with logging and error handling per city.",
