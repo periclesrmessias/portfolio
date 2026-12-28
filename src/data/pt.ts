@@ -256,16 +256,16 @@ export const PT: Conteudo = {
         natureza: "Projeto corporativo",
         org: "ASAP Facilities",
         resumo:
-          "Coleta de hora em hora do clima das 27 capitais, orquestrada no Airflow e salva num data warehouse no Azure, para ajudar no planejamento das operações de solo.",
+          "Coleta automática do clima das capitais brasileiras por API, com o JSON bruto salvo no Azure Blob Storage, para ajudar no planejamento das operações de solo.",
         destaques: [
-          "DAGs com dependências explícitas, scheduler, retry, logging e monitoramento.",
-          "Extração de API externa respeitando o rate limit e tratando erro.",
-          "Validação e normalização do payload antes de salvar.",
-          "Particionamento por capital no Blob Storage.",
+          "Coleta agendada e sob demanda com Azure Functions, e primeiras DAGs no Airflow.",
+          "Extração de API externa respeitando o rate limit, com logging e tratamento de erro por cidade.",
+          "Cada arquivo leva data de extração, fonte e cidade junto com o dado original.",
+          "Arquivos particionados por capital, como a camada raw de um data lake.",
         ],
-        stack: ["Apache Airflow", "Python", "Azure", "APIs REST"],
+        stack: ["Python", "Azure Functions", "Azure Blob Storage", "Apache Airflow", "APIs REST"],
         ressalva:
-          "Foi descontinuado porque não tinha estrutura para manter (manutenção, infraestrutura e custo da API). Mesmo assim, foi onde passei pelo ciclo completo de ingestão, orquestração, observabilidade e manutenção em produção.",
+          "Foi descontinuado porque não tinha estrutura para manter (manutenção, infraestrutura e custo da API). O Airflow rodou pouco, e as camadas tratadas e o data warehouse ficaram como próximos passos. Foi onde pratiquei ingestão por API, armazenamento em nuvem e tratamento de erros.",
         eixos: ["engenharia"],
         imagens: [
           {

@@ -257,16 +257,16 @@ export const EN: Conteudo = {
         natureza: "Corporate project",
         org: "ASAP Facilities",
         resumo:
-          "Hourly weather collection for Brazil's 27 state capitals, orchestrated in Airflow and stored in a data warehouse on Azure, to help plan ground operations.",
+          "Automated weather collection for Brazil's state capitals through an API, with the raw JSON stored in Azure Blob Storage, to help plan ground operations.",
         destaques: [
-          "DAGs with explicit dependencies, scheduler, retries, logging and monitoring.",
-          "External API extraction that respects the rate limit and handles errors.",
-          "Payload validated and normalised before saving.",
-          "Partitioned by capital in Blob Storage.",
+          "Scheduled and on-demand collection with Azure Functions, plus first DAGs in Airflow.",
+          "External API extraction that respects the rate limit, with logging and error handling per city.",
+          "Each file carries the extraction date, source and city along with the original data.",
+          "Files partitioned by capital, like the raw layer of a data lake.",
         ],
-        stack: ["Apache Airflow", "Python", "Azure", "REST APIs"],
+        stack: ["Python", "Azure Functions", "Azure Blob Storage", "Apache Airflow", "REST APIs"],
         ressalva:
-          "It was shut down because there wasn't a structure to keep it running (maintenance, infrastructure and API cost). Still, it's where I went through the full cycle of ingestion, orchestration, observability and running something in production.",
+          "It was shut down because there wasn't a structure to keep it running (maintenance, infrastructure and API cost). Airflow only ran for a short time, and the cleaned layers and data warehouse were left as next steps. It's where I practised API ingestion, cloud storage and error handling.",
         eixos: ["engenharia"],
         imagens: [
           {
